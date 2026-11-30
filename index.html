@@ -12,27 +12,33 @@
   <main>
     <section id="dateList"></section>
 
-    <button id="plusButton" class="plus">+</button>
+    <section id="availableDates"></section>
+  </main>
+
+  <div class="bottom-area">
 
     <section id="dateMenu" class="date-menu" hidden>
       <div class="wheels">
-        <select id="day"></select>
-        <select id="month"></select>
-        <select id="year"></select>
+        <select id="day" aria-label="Tag"></select>
+        <select id="month" aria-label="Monat"></select>
+        <select id="year" aria-label="Jahr"></select>
       </div>
-      <button id="confirmDate" class="confirm">✓</button>
+      <button id="confirmDate" class="confirm" type="button">✓</button>
     </section>
 
-    <section class="calendar">
-      <input type="url" id="calendarUrl"
-        placeholder="Kalender-Link einfügen">
-      <button id="connectCalendar">Kalender verbinden</button>
-      <div id="calendarStatus"></div>
-      <section id="availableDates"></section>
-    </section>
-  </main>
+    <button id="plusButton" class="plus" type="button">+</button>
+
+  </div>
+
+  <section class="calendar">
+    <input id="calendarUrl" type="url"
+      placeholder="Kalender-Link einfügen">
+    <button id="connectCalendar" type="button">
+      Kalender verbinden
+    </button>
+    <div id="calendarStatus"></div>
+  </section>
 
   <script src="script.js"></script>
 </body>
 </html>
-

@@ -1,11 +1,18 @@
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
   font-family: -apple-system, sans-serif;
-  background: linear-gradient(145deg, #fff1f5, #f2efff, #eaf6ff);
+  background: linear-gradient(
+    145deg,
+    #fff1f5 0%,
+    #f2efff 48%,
+    #eaf6ff 100%
+  );
   color: #51445c;
 }
 
@@ -15,7 +22,8 @@ main {
   padding: 28px 20px 120px;
 }
 
-#dateList, #availableDates {
+#dateList,
+#availableDates {
   display: flex;
   flex-direction: column;
   gap: 11px;
@@ -28,21 +36,37 @@ main {
   min-height: 66px;
   padding: 13px 17px;
   background: #ffffffdf;
+  border: 1px solid white;
   border-radius: 19px;
   box-shadow: 0 5px 18px #8274a51a;
+}
+
+.date-item:nth-child(5n+1) {
   border-left: 5px solid #f29bb8;
 }
 
-.date-item:nth-child(5n+2) { border-left-color: #b7a4ed; }
-.date-item:nth-child(5n+3) { border-left-color: #9cc8ed; }
-.date-item:nth-child(5n+4) { border-left-color: #f6d78e; }
-.date-item:nth-child(5n+5) { border-left-color: #a9d8c0; }
+.date-item:nth-child(5n+2) {
+  border-left: 5px solid #b7a4ed;
+}
+
+.date-item:nth-child(5n+3) {
+  border-left: 5px solid #9cc8ed;
+}
+
+.date-item:nth-child(5n+4) {
+  border-left: 5px solid #f6d78e;
+}
+
+.date-item:nth-child(5n+5) {
+  border-left: 5px solid #a9d8c0;
+}
 
 .check {
   appearance: none;
   width: 23px;
   height: 23px;
   flex-shrink: 0;
+  margin: 0;
   border: 2px solid #c8b9d5;
   border-radius: 50%;
   background: white;
@@ -54,21 +78,49 @@ main {
   border-color: #a88de0;
 }
 
+.check:checked::after {
+  content: "✓";
+  display: block;
+  color: white;
+  font-size: 15px;
+  text-align: center;
+  line-height: 19px;
+}
+
 .date-text {
   font-size: 16px;
   font-weight: 650;
+  color: #5c4d69;
+}
+
+/* Plus und Auswahlmenü */
+
+.bottom-area {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 12px 20px calc(17px + env(safe-area-inset-bottom));
+  background: linear-gradient(
+    transparent,
+    #f3f0ff 35%
+  );
 }
 
 .plus {
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(90%, 520px);
+  display: block;
+  width: min(100%, 520px);
   height: 58px;
+  margin: auto;
   border: 0;
   border-radius: 20px;
-  background: linear-gradient(100deg, #f29bb8, #b7a4ed, #9cc8ed);
+  background: linear-gradient(
+    100deg,
+    #f29bb8,
+    #b7a4ed 55%,
+    #9cc8ed
+  );
   color: white;
   font-size: 32px;
   font-weight: 300;
@@ -76,15 +128,23 @@ main {
   cursor: pointer;
 }
 
-.date-menu {
-  margin-top: 20px;
-  padding: 18px;
-  border-radius: 20px;
-  background: #ffffffdf;
-  box-shadow: 0 5px 18px #8274a51a;
+.plus:active {
+  transform: scale(.98);
 }
 
-.date-menu[hidden] { display: none; }
+.date-menu {
+  width: min(100%, 520px);
+  margin: 0 auto 12px;
+  padding: 17px;
+  border: 1px solid white;
+  border-radius: 20px;
+  background: #ffffffed;
+  box-shadow: 0 8px 25px #8274a533;
+}
+
+.date-menu[hidden] {
+  display: none;
+}
 
 .wheels {
   display: flex;
@@ -95,7 +155,7 @@ main {
 .wheels select {
   flex: 1;
   min-width: 0;
-  height: 52px;
+  height: 54px;
   border: 1px solid #e8dced;
   border-radius: 13px;
   background: white;
@@ -106,9 +166,9 @@ main {
 
 .confirm {
   display: block;
-  width: 52px;
-  height: 52px;
-  margin: 16px auto 0;
+  width: 50px;
+  height: 50px;
+  margin: 14px auto 0;
   border: none;
   border-radius: 50%;
   background: #a9d8c0;
@@ -117,7 +177,13 @@ main {
   cursor: pointer;
 }
 
-.calendar { margin-top: 30px; }
+/* Kalender */
+
+.calendar {
+  max-width: 520px;
+  margin: 30px auto;
+  padding: 0 20px 30px;
+}
 
 .calendar input {
   width: 100%;
@@ -125,13 +191,14 @@ main {
   padding: 12px;
   border: 1px solid #e8dced;
   border-radius: 13px;
+  background: white;
   font-size: 14px;
 }
 
 .calendar button {
   width: 100%;
   margin-top: 10px;
-  padding: 13px;
+  padding: 14px;
   border: 0;
   border-radius: 13px;
   background: #b7a4ed;
@@ -141,7 +208,7 @@ main {
 }
 
 #calendarStatus {
-  margin: 10px 0;
+  margin-top: 10px;
   font-size: 13px;
   color: #8d7e9b;
 }
