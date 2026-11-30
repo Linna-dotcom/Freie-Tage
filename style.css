@@ -6,7 +6,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: -apple-system, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
   background: linear-gradient(
     145deg,
     #fff1f5 0%,
@@ -19,7 +19,7 @@ body {
 main {
   max-width: 560px;
   margin: auto;
-  padding: 28px 20px 120px;
+  padding: 28px 20px 150px;
 }
 
 #dateList,
@@ -93,7 +93,7 @@ main {
   color: #5c4d69;
 }
 
-/* Plus und Auswahlmenü */
+/* Unterer Bereich */
 
 .bottom-area {
   position: fixed;
@@ -132,6 +132,8 @@ main {
   transform: scale(.98);
 }
 
+/* Auswahlmenü */
+
 .date-menu {
   width: min(100%, 520px);
   margin: 0 auto 12px;
@@ -145,6 +147,50 @@ main {
 .date-menu[hidden] {
   display: none;
 }
+
+/* Kalenderbereich im Menü */
+
+.calendar-sync {
+  margin-bottom: 17px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee5f3;
+}
+
+.calendar-sync input {
+  width: 100%;
+  height: 45px;
+  padding: 10px 13px;
+  border: 1px solid #e8dced;
+  border-radius: 13px;
+  background: white;
+  color: #51445c;
+  font-size: 14px;
+}
+
+.calendar-sync button {
+  width: 100%;
+  height: 43px;
+  margin-top: 9px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(
+    100deg,
+    #f29bb8,
+    #b7a4ed,
+    #9cc8ed
+  );
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#calendarStatus {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #8d7e9b;
+}
+
+/* Datumsregler */
 
 .wheels {
   display: flex;
@@ -164,6 +210,8 @@ main {
   text-align: center;
 }
 
+/* Bestätigungsbutton */
+
 .confirm {
   display: block;
   width: 50px;
@@ -177,38 +225,13 @@ main {
   cursor: pointer;
 }
 
-/* Kalender */
-
-.calendar {
-  max-width: 520px;
-  margin: 30px auto;
-  padding: 0 20px 30px;
+.confirm:active,
+.calendar-sync button:active {
+  transform: scale(.97);
 }
 
-.calendar input {
-  width: 100%;
-  height: 48px;
-  padding: 12px;
-  border: 1px solid #e8dced;
-  border-radius: 13px;
-  background: white;
-  font-size: 14px;
-}
+/* Kalenderergebnisse */
 
-.calendar button {
-  width: 100%;
-  margin-top: 10px;
-  padding: 14px;
-  border: 0;
-  border-radius: 13px;
-  background: #b7a4ed;
-  color: white;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-#calendarStatus {
-  margin-top: 10px;
-  font-size: 13px;
-  color: #8d7e9b;
+#availableDates {
+  margin-top: 18px;
 }

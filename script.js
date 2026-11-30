@@ -1,20 +1,32 @@
 
 const dateList = document.getElementById("dateList");
+const availableDates = document.getElementById("availableDates");
 const dateMenu = document.getElementById("dateMenu");
+const plusButton = document.getElementById("plusButton");
 
 const day = document.getElementById("day");
 const month = document.getElementById("month");
 const year = document.getElementById("year");
 
+const calendarUrl = document.getElementById("calendarUrl");
+const calendarStatus = document.getElementById("calendarStatus");
+
 let dates = JSON.parse(localStorage.getItem("freeDates") || "[]");
 
-function todayKey() {
-  const d = new Date();
+// Datum im Format YYYY-MM-DD
+function dateKey(d) {
   return [
     d.getFullYear(),
     String(d.getMonth() + 1).padStart(2, "0"),
     String(d.getDate()).padStart(2, "0")
   ].join("-");
+}
+
+// Heutiges Datum
+function todayKey() {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  return dateKey(d);
 }
 
 // Auswahlfelder erstellen
@@ -39,7 +51,7 @@ for (let i = currentYear; i <= currentYear + 10; i++) {
   year.add(new Option(i, i));
 }
 
-// Standarddatum: morgen
+// Morgen als Vorauswahl
 
 function setTomorrow() {
   const tomorrow = new Date();
@@ -54,40 +66,45 @@ setTomorrow();
 
 // Plus-Button
 
-document.getElementById("plusButton")
-  .addEventListener("click", () => {
-    dateMenu.hidden = !dateMenu.hidden;
+plusButton.addEventListener("click", () => {
+  dateMenu.hidden = !dateMenu.hidden;
 
-    if (!dateMenu.hidden) {
-      setTomorrow();
-    }
-  });
+  plusButton.setAttribute(
+    "aria-expanded",
+    String(!dateMenu.hidden)
+  );
 
-// Haken-Button
+  if (!dateMenu.hidden) {
+    setTomorrow();
+  }
+});
+
+// Datum hinzufügen
 
 document.getElementById("confirmDate")
   .addEventListener("click", () => {
 
+    const selectedDay = Number(day.value);
+    const selectedMonth = Number(month.value);
+    const selectedYear = Number(year.value);
+
     const d = new Date(
-      Number(year.value),
-      Number(month.value),
-      Number(day.value)
+      selectedYear,
+      selectedMonth,
+      selectedDay
     );
 
-    const selected =
-      d.getFullYear() === Number(year.value) &&
-      d.getMonth() === Number(month.value) &&
-      d.getDate() === Number(day.value);
+    const valid =
+      d.getFullYear() === selectedYear &&
+      d.getMonth() === selectedMonth &&
+      d.getDate() === selectedDay;
 
-    if (!selected || d <= new Date(new Date().setHours(0, 0, 0, 0))) {
+    if (!valid || dateKey(d) <= todayKey()) {
+      calendarStatus.textContent = "";
       return;
     }
 
-    const value = [
-      d.getFullYear(),
-      String(d.getMonth() + 1).padStart(2, "0"),
-      String(d.getDate()).padStart(2, "0")
-    ].join("-");
+    const value = dateKey(d);
 
     if (!dates.includes(value)) {
       dates.push(value);
@@ -95,13 +112,28 @@ document.getElementById("confirmDate")
 
     saveDates();
     renderDates();
+
     dateMenu.hidden = true;
+    plusButton.setAttribute("aria-expanded", "false");
   });
 
 // Speichern
 
 function saveDates() {
   localStorage.setItem("freeDates", JSON.stringify(dates));
+}
+
+// Datum formatieren
+
+function formatDate(value) {
+  const d = new Date(value + "T12:00:00");
+
+  return d.toLocaleDateString("de-DE", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
 }
 
 // Termine anzeigen
@@ -115,14 +147,13 @@ function renderDates() {
   dateList.replaceChildren();
 
   dates.forEach(value => {
-    const d = new Date(value + "T12:00:00");
-
     const item = document.createElement("div");
     item.className = "date-item";
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.className = "check";
+    checkbox.setAttribute("aria-label", "Termin abhaken");
 
     checkbox.addEventListener("change", () => {
       dates = dates.filter(x => x !== value);
@@ -132,40 +163,42 @@ function renderDates() {
 
     const text = document.createElement("div");
     text.className = "date-text";
-
-    text.textContent = d.toLocaleDateString("de-DE", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    });
+    text.textContent = formatDate(value);
 
     item.append(checkbox, text);
     dateList.append(item);
   });
 }
 
-// Kalender verbinden
+// Kalender synchronisieren
 
 document.getElementById("connectCalendar")
   .addEventListener("click", async () => {
 
-    const url = document.getElementById("calendarUrl").value.trim();
-    const status = document.getElementById("calendarStatus");
+    const url = calendarUrl.value.trim();
 
     if (!url) {
-      status.textContent = "Bitte einen Kalender-Link eingeben.";
+      calendarStatus.textContent =
+        "Bitte einen Kalender-Link eingeben.";
       return;
     }
 
-    status.textContent = "Kalender wird geladen ...";
+    calendarStatus.textContent =
+      "Kalender wird geladen ...";
 
     try {
       const response = await fetch(url);
 
-      if (!response.ok) throw new Error();
+      if (!response.ok) {
+        throw new Error("Kalender nicht erreichbar");
+      }
 
       const ics = await response.text();
+
+      if (!ics.includes("BEGIN:VCALENDAR")) {
+        throw new Error("Ungültiges Kalenderformat");
+      }
+
       const busy = new Set();
 
       const lines = ics
@@ -198,7 +231,11 @@ document.getElementById("connectCalendar")
           return;
         }
 
-        for (let d = new Date(first); d < last; d.setDate(d.getDate() + 1)) {
+        for (
+          let d = new Date(first);
+          d < last;
+          d.setDate(d.getDate() + 1)
+        ) {
           busy.add(dateKey(d));
         }
       }
@@ -222,8 +259,9 @@ document.getElementById("connectCalendar")
         }
       }
 
-      const available = document.getElementById("availableDates");
-      available.replaceChildren();
+      // Freie Tage für die nächsten 365 Tage suchen
+
+      availableDates.replaceChildren();
 
       const today = new Date();
       today.setHours(0, 0, 0, 0);
@@ -244,32 +282,22 @@ document.getElementById("connectCalendar")
 
           const text = document.createElement("div");
           text.className = "date-text";
-          text.textContent = d.toLocaleDateString("de-DE", {
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-          });
+          text.textContent = formatDate(value);
 
           item.append(text);
-          available.append(item);
+          availableDates.append(item);
         }
       }
 
-      status.textContent = count + " freie Tage gefunden.";
+      calendarStatus.textContent =
+        count + " freie Tage gefunden.";
 
     } catch (error) {
-      status.textContent =
-        "Kalender konnte nicht geladen werden. Prüfe den öffentlichen ICS-Link.";
+      calendarStatus.textContent =
+        "Kalender konnte nicht geladen werden. Prüfe deinen öffentlichen ICS-Link.";
     }
   });
 
-function dateKey(d) {
-  return [
-    d.getFullYear(),
-    String(d.getMonth() + 1).padStart(2, "0"),
-    String(d.getDate()).padStart(2, "0")
-  ].join("-");
-}
+// Beim Laden der Website
 
 renderDates();
