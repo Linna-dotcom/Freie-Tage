@@ -3,42 +3,95 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <meta name="theme-color" content="#f2efff">
   <title>Freie Tage</title>
-  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
 
   <main>
-    <section id="dateList"></section>
-
-    <section id="availableDates"></section>
-  </main>
-
-  <div class="bottom-area">
-
-    <section id="dateMenu" class="date-menu" hidden>
-      <div class="wheels">
-        <select id="day" aria-label="Tag"></select>
-        <select id="month" aria-label="Monat"></select>
-        <select id="year" aria-label="Jahr"></select>
-      </div>
-      <button id="confirmDate" class="confirm" type="button">✓</button>
+    <!-- Deine eingetragenen freien Tage -->
+    <section id="dateList" aria-label="Meine freien Tage">
     </section>
 
-    <button id="plusButton" class="plus" type="button">+</button>
+    <!-- Freie Tage aus dem Kalender -->
+    <section id="availableDates" aria-label="Weitere freie Tage">
+    </section>
+  </main>
+
+  <!-- Auswahlmenü und Plus-Button -->
+  <div class="bottom-area">
+
+    <section
+      id="dateMenu"
+      class="date-menu"
+      aria-label="Neues Datum hinzufügen"
+      hidden
+    >
+      <div class="wheels">
+
+        <select id="day" aria-label="Tag">
+        </select>
+
+        <select id="month" aria-label="Monat">
+        </select>
+
+        <select id="year" aria-label="Jahr">
+        </select>
+
+      </div>
+
+      <button
+        id="confirmDate"
+        class="confirm"
+        type="button"
+        aria-label="Datum bestätigen"
+      >✓</button>
+
+    </section>
+
+    <button
+      id="plusButton"
+      class="plus"
+      type="button"
+      aria-label="Datum hinzufügen"
+      aria-expanded="false"
+    >+</button>
 
   </div>
 
+  <!-- Kalenderverbindung -->
   <section class="calendar">
-    <input id="calendarUrl" type="url"
-      placeholder="Kalender-Link einfügen">
-    <button id="connectCalendar" type="button">
+
+    <input
+      id="calendarUrl"
+      type="url"
+      placeholder="Kalender-Link einfügen"
+      aria-label="Kalender-Link"
+    >
+
+    <button
+      id="connectCalendar"
+      type="button"
+    >
       Kalender verbinden
     </button>
-    <div id="calendarStatus"></div>
+
+    <div
+      id="calendarStatus"
+      role="status"
+      aria-live="polite"
+    ></div>
+
   </section>
 
-  <script src="script.js"></script>
+  <script src="./script.js" defer></script>
+
 </body>
 </html>
+
