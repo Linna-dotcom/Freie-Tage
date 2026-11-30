@@ -1,1 +1,38 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freie Tage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main>
+    <section id="dateList"></section>
+
+    <button id="plusButton" class="plus">+</button>
+
+    <section id="dateMenu" class="date-menu" hidden>
+      <div class="wheels">
+        <select id="day"></select>
+        <select id="month"></select>
+        <select id="year"></select>
+      </div>
+      <button id="confirmDate" class="confirm">✓</button>
+    </section>
+
+    <section class="calendar">
+      <input type="url" id="calendarUrl"
+        placeholder="Kalender-Link einfügen">
+      <button id="connectCalendar">Kalender verbinden</button>
+      <div id="calendarStatus"></div>
+      <section id="availableDates"></section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

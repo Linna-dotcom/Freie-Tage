@@ -1,0 +1,147 @@
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, sans-serif;
+  background: linear-gradient(145deg, #fff1f5, #f2efff, #eaf6ff);
+  color: #51445c;
+}
+
+main {
+  max-width: 560px;
+  margin: auto;
+  padding: 28px 20px 120px;
+}
+
+#dateList, #availableDates {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.date-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 66px;
+  padding: 13px 17px;
+  background: #ffffffdf;
+  border-radius: 19px;
+  box-shadow: 0 5px 18px #8274a51a;
+  border-left: 5px solid #f29bb8;
+}
+
+.date-item:nth-child(5n+2) { border-left-color: #b7a4ed; }
+.date-item:nth-child(5n+3) { border-left-color: #9cc8ed; }
+.date-item:nth-child(5n+4) { border-left-color: #f6d78e; }
+.date-item:nth-child(5n+5) { border-left-color: #a9d8c0; }
+
+.check {
+  appearance: none;
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  border: 2px solid #c8b9d5;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+}
+
+.check:checked {
+  background: #a88de0;
+  border-color: #a88de0;
+}
+
+.date-text {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.plus {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90%, 520px);
+  height: 58px;
+  border: 0;
+  border-radius: 20px;
+  background: linear-gradient(100deg, #f29bb8, #b7a4ed, #9cc8ed);
+  color: white;
+  font-size: 32px;
+  font-weight: 300;
+  box-shadow: 0 8px 20px #a18bce45;
+  cursor: pointer;
+}
+
+.date-menu {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 20px;
+  background: #ffffffdf;
+  box-shadow: 0 5px 18px #8274a51a;
+}
+
+.date-menu[hidden] { display: none; }
+
+.wheels {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.wheels select {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  border: 1px solid #e8dced;
+  border-radius: 13px;
+  background: white;
+  color: #51445c;
+  font-size: 16px;
+  text-align: center;
+}
+
+.confirm {
+  display: block;
+  width: 52px;
+  height: 52px;
+  margin: 16px auto 0;
+  border: none;
+  border-radius: 50%;
+  background: #a9d8c0;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.calendar { margin-top: 30px; }
+
+.calendar input {
+  width: 100%;
+  height: 48px;
+  padding: 12px;
+  border: 1px solid #e8dced;
+  border-radius: 13px;
+  font-size: 14px;
+}
+
+.calendar button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px;
+  border: 0;
+  border-radius: 13px;
+  background: #b7a4ed;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#calendarStatus {
+  margin: 10px 0;
+  font-size: 13px;
+  color: #8d7e9b;
+}
