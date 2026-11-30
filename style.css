@@ -93,8 +93,6 @@ main {
   color: #5c4d69;
 }
 
-/* Unterer Bereich */
-
 .bottom-area {
   position: fixed;
   bottom: 0;
@@ -102,10 +100,7 @@ main {
   right: 0;
   z-index: 10;
   padding: 12px 20px calc(17px + env(safe-area-inset-bottom));
-  background: linear-gradient(
-    transparent,
-    #f3f0ff 35%
-  );
+  background: linear-gradient(transparent, #f3f0ff 35%);
 }
 
 .plus {
@@ -132,8 +127,6 @@ main {
   transform: scale(.98);
 }
 
-/* Auswahlmenü */
-
 .date-menu {
   width: min(100%, 520px);
   margin: 0 auto 12px;
@@ -144,11 +137,10 @@ main {
   box-shadow: 0 8px 25px #8274a533;
 }
 
-.date-menu[hidden] {
+.date-menu[hidden],
+#availableDates[hidden] {
   display: none;
 }
-
-/* Kalenderbereich im Menü */
 
 .calendar-sync {
   margin-bottom: 17px;
@@ -188,9 +180,8 @@ main {
   margin-top: 8px;
   font-size: 12px;
   color: #8d7e9b;
+  line-height: 1.5;
 }
-
-/* Datumsregler */
 
 .wheels {
   display: flex;
@@ -210,8 +201,6 @@ main {
   text-align: center;
 }
 
-/* Bestätigungsbutton */
-
 .confirm {
   display: block;
   width: 50px;
@@ -229,8 +218,6 @@ main {
 .calendar-sync button:active {
   transform: scale(.97);
 }
-
-/* Kalenderergebnisse */
 
 #availableDates {
   margin-top: 18px;

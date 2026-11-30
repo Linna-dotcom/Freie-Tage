@@ -13,7 +13,9 @@
 
   <main>
     <section id="dateList" aria-label="Meine freien Tage"></section>
-    <section id="availableDates" aria-label="Freie Tage aus dem Kalender"></section>
+
+    <section id="availableDates" aria-label="Weitere freie Tage" hidden>
+    </section>
   </main>
 
   <div class="bottom-area">
@@ -26,13 +28,14 @@
           type="url"
           placeholder="Kalender-Link einfügen"
           aria-label="Kalender-Link"
+          autocomplete="off"
         >
 
         <button id="connectCalendar" type="button">
           Kalender synchronisieren
         </button>
 
-        <div id="calendarStatus" role="status"></div>
+        <div id="calendarStatus" role="status" aria-live="polite"></div>
       </div>
 
       <div class="wheels">
