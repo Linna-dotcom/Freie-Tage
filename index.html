@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,25 +8,18 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
   <section id="authScreen" class="auth-screen">
     <div class="auth-card">
-      <div class="logo">✳</div>
       <h1>Free Days</h1>
       <p id="authSubtitle">Sign in to your account.</p>
 
       <form id="authForm">
-        <input id="email" type="email" placeholder="Email address"
-          autocomplete="email" required>
-        <input id="password" type="password" placeholder="Password"
-          autocomplete="current-password" minlength="6" required>
+        <input id="email" type="email" placeholder="Email address" autocomplete="email" required>
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password" minlength="6" required>
         <button id="authSubmit" class="primary" type="submit">Sign in</button>
       </form>
 
-      <button id="toggleAuth" class="text-button" type="button">
-        Don't have an account? Sign up
-      </button>
-
+      <button id="toggleAuth" class="text-button" type="button">Don't have an account? Sign up</button>
       <p id="authStatus" class="status" role="status" aria-live="polite"></p>
 
       <div class="language-box">
@@ -42,15 +34,8 @@
   </section>
 
   <div id="app" hidden>
-    <header class="app-header">
-      <h1 id="appTitle">My Free Days</h1>
-      <button id="logoutButton" type="button">Sign out</button>
-    </header>
-
     <main>
-      <p id="listHeading" class="section-heading">My Free Days</p>
       <div id="dateList"></div>
-
       <section id="availableSection" hidden>
         <p id="availableHeading" class="section-heading">Available Days</p>
         <p id="availableCount"></p>
@@ -61,11 +46,8 @@
     <div class="bottom-area">
       <section id="dateMenu" class="date-menu" hidden>
         <div class="calendar-sync">
-          <input id="calendarUrl" type="url"
-            placeholder="Paste calendar link">
-          <button id="connectCalendar" class="secondary" type="button">
-            Sync Calendar
-          </button>
+          <input id="calendarUrl" type="url" placeholder="Paste calendar link">
+          <button id="connectCalendar" class="secondary" type="button">Sync Calendar</button>
           <p id="calendarStatus" class="status" role="status" aria-live="polite"></p>
         </div>
 
@@ -75,11 +57,11 @@
           <select id="month" aria-label="Month"></select>
           <select id="year" aria-label="Year"></select>
         </div>
-        <button id="confirmDate" class="confirm" type="button">✓</button>
+        <button id="confirmDate" class="confirm" type="button" aria-label="Add a date">✓</button>
       </section>
 
-      <button id="plusButton" class="plus" type="button"
-        aria-label="Add a date" aria-expanded="false">+</button>
+      <button id="plusButton" class="plus" type="button" aria-label="Add a date" aria-expanded="false">+</button>
+      <button id="logoutButton" class="logout-button" type="button">Log out</button>
     </div>
   </div>
 
