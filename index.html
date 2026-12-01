@@ -1,97 +1,89 @@
+
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#f2efff">
-  <title>Freie Tage</title>
-  <link rel="stylesheet" href="./style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5effb">
+  <title>Free Days</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <section id="authScreen" class="auth-screen">
     <div class="auth-card">
-      <h1>Freie Tage</h1>
-      <p id="authSubtitle">Melde dich bei deinem Account an.</p>
+      <div class="logo">✳</div>
+      <h1>Free Days</h1>
+      <p id="authSubtitle">Sign in to your account.</p>
 
       <form id="authForm">
-        <input
-          id="email"
-          type="email"
-          placeholder="E-Mail-Adresse"
-          autocomplete="email"
-          required
-        >
-
-        <input
-          id="password"
-          type="password"
-          placeholder="Passwort"
-          autocomplete="current-password"
-          minlength="6"
-          required
-        >
-
-        <button id="authSubmit" type="submit">Anmelden</button>
+        <input id="email" type="email" placeholder="Email address"
+          autocomplete="email" required>
+        <input id="password" type="password" placeholder="Password"
+          autocomplete="current-password" minlength="6" required>
+        <button id="authSubmit" class="primary" type="submit">Sign in</button>
       </form>
 
       <button id="toggleAuth" class="text-button" type="button">
-        Noch keinen Account? Registrieren
+        Don't have an account? Sign up
       </button>
 
-      <p id="authStatus" role="status" aria-live="polite"></p>
+      <p id="authStatus" class="status" role="status" aria-live="polite"></p>
+
+      <div class="language-box">
+        <label id="languageLabel" for="languageSelect">Language</label>
+        <select id="languageSelect">
+          <option value="en">English</option>
+          <option value="de">German</option>
+          <option value="fr">French</option>
+        </select>
+      </div>
     </div>
   </section>
 
   <div id="app" hidden>
     <header class="app-header">
-      <h1>Meine freien Tage</h1>
-      <button id="logoutButton" type="button">Abmelden</button>
+      <h1 id="appTitle">My Free Days</h1>
+      <button id="logoutButton" type="button">Sign out</button>
     </header>
 
     <main>
-      <section id="dateList" aria-label="Meine freien Tage"></section>
-      <section id="availableDates" aria-label="Weitere freie Tage" hidden></section>
+      <p id="listHeading" class="section-heading">My Free Days</p>
+      <div id="dateList"></div>
+
+      <section id="availableSection" hidden>
+        <p id="availableHeading" class="section-heading">Available Days</p>
+        <p id="availableCount"></p>
+        <div id="availableDates"></div>
+      </section>
     </main>
 
     <div class="bottom-area">
       <section id="dateMenu" class="date-menu" hidden>
         <div class="calendar-sync">
-          <input
-            id="calendarUrl"
-            type="url"
-            placeholder="Kalender-Link einfügen"
-            aria-label="Kalender-Link"
-            autocomplete="off"
-          >
-
-          <button id="connectCalendar" type="button">
-            Kalender synchronisieren
+          <input id="calendarUrl" type="url"
+            placeholder="Paste calendar link">
+          <button id="connectCalendar" class="secondary" type="button">
+            Sync Calendar
           </button>
-
-          <div id="calendarStatus" role="status" aria-live="polite"></div>
+          <p id="calendarStatus" class="status" role="status" aria-live="polite"></p>
         </div>
 
-        <div class="wheels">
-          <select id="day" aria-label="Tag"></select>
-          <select id="month" aria-label="Monat"></select>
-          <select id="year" aria-label="Jahr"></select>
+        <p id="dateHeading" class="section-heading">Add a date</p>
+        <div class="date-selects">
+          <select id="day" aria-label="Day"></select>
+          <select id="month" aria-label="Month"></select>
+          <select id="year" aria-label="Year"></select>
         </div>
-
         <button id="confirmDate" class="confirm" type="button">✓</button>
       </section>
 
-      <button
-        id="plusButton"
-        class="plus"
-        type="button"
-        aria-label="Datum hinzufügen"
-        aria-expanded="false"
-      >+</button>
+      <button id="plusButton" class="plus" type="button"
+        aria-label="Add a date" aria-expanded="false">+</button>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
