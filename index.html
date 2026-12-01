@@ -1,40 +1,30 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5effb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Free Days">
   <title>Free Days</title>
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
-
   <section id="authScreen" class="auth-screen">
     <div class="auth-card">
       <h1>Free Days</h1>
       <p id="authSubtitle">Sign in to your account.</p>
 
       <form id="authForm" autocomplete="off">
-        <input
-          id="email"
-          name="login-email"
-          type="email"
-          placeholder="Email address"
-          autocomplete="off"
-          autocapitalize="none"
-          required
-        >
+        <input id="email" name="login-email" type="email"
+          placeholder="Email address" autocomplete="off"
+          autocapitalize="none" required>
 
-        <input
-          id="password"
-          name="login-password"
-          type="password"
-          placeholder="Password"
-          autocomplete="off"
-          required
-        >
+        <input id="password" name="login-password" type="password"
+          placeholder="Password" autocomplete="off" required>
 
         <button id="authSubmit" class="primary" type="submit">
           Sign in
@@ -64,22 +54,17 @@
     </main>
 
     <div class="bottom-area">
-
       <section id="dateMenu" class="date-menu" hidden>
-
         <div class="calendar-sync">
-          <input
-            id="calendarUrl"
-            type="url"
-            placeholder="Paste calendar link"
-          >
+          <input id="calendarUrl" type="url"
+            placeholder="Paste calendar link">
 
           <button id="connectCalendar" class="secondary" type="button">
             Sync Calendar
           </button>
 
           <p id="calendarStatus" class="status"
-             role="status" aria-live="polite"></p>
+            role="status" aria-live="polite"></p>
         </div>
 
         <p id="dateHeading" class="section-heading">Add a date</p>
@@ -90,12 +75,8 @@
           <select id="year" aria-label="Year"></select>
         </div>
 
-        <button
-          id="confirmDate"
-          class="confirm"
-          type="button"
-          aria-label="Add a date"
-        >✓</button>
+        <button id="confirmDate" class="confirm" type="button"
+          aria-label="Add a date">✓</button>
 
         <section id="availableSection" hidden>
           <p id="availableHeading" class="section-heading">
@@ -104,32 +85,138 @@
           <p id="availableCount"></p>
           <div id="availableDates"></div>
         </section>
-
       </section>
 
-      <button
-        id="plusButton"
-        class="plus"
-        type="button"
-        aria-label="Add a date"
-        aria-expanded="false"
-      >+</button>
+      <button id="plusButton" class="plus" type="button"
+        aria-label="Add a date" aria-expanded="false">+</button>
 
       <button id="logoutButton" class="logout-button" type="button">
         Log out
       </button>
-
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js"></script>
+
   <script>
-   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./service-worker.js");
-    });
-  }
-</script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(error => console.error("Service Worker:", error));
+      });
+    }
+  </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5effb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Free Days">
+  <title>Free Days</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <h1>Free Days</h1>
+      <p id="authSubtitle">Sign in to your account.</p>
+
+      <form id="authForm" autocomplete="off">
+        <input id="email" name="login-email" type="email"
+          placeholder="Email address" autocomplete="off"
+          autocapitalize="none" required>
+
+        <input id="password" name="login-password" type="password"
+          placeholder="Password" autocomplete="off" required>
+
+        <button id="authSubmit" class="primary" type="submit">
+          Sign in
+        </button>
+      </form>
+
+      <button id="toggleAuth" class="text-button" type="button">
+        Don't have an account? Sign up
+      </button>
+
+      <p id="authStatus" class="status" role="status" aria-live="polite"></p>
+
+      <div class="language-box">
+        <label id="languageLabel" for="languageSelect">Language</label>
+        <select id="languageSelect">
+          <option value="en">English</option>
+          <option value="de">German</option>
+          <option value="fr">French</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <main>
+      <div id="dateList"></div>
+    </main>
+
+    <div class="bottom-area">
+      <section id="dateMenu" class="date-menu" hidden>
+        <div class="calendar-sync">
+          <input id="calendarUrl" type="url"
+            placeholder="Paste calendar link">
+
+          <button id="connectCalendar" class="secondary" type="button">
+            Sync Calendar
+          </button>
+
+          <p id="calendarStatus" class="status"
+            role="status" aria-live="polite"></p>
+        </div>
+
+        <p id="dateHeading" class="section-heading">Add a date</p>
+
+        <div class="date-selects">
+          <select id="day" aria-label="Day"></select>
+          <select id="month" aria-label="Month"></select>
+          <select id="year" aria-label="Year"></select>
+        </div>
+
+        <button id="confirmDate" class="confirm" type="button"
+          aria-label="Add a date">✓</button>
+
+        <section id="availableSection" hidden>
+          <p id="availableHeading" class="section-heading">
+            Available Days
+          </p>
+          <p id="availableCount"></p>
+          <div id="availableDates"></div>
+        </section>
+      </section>
+
+      <button id="plusButton" class="plus" type="button"
+        aria-label="Add a date" aria-expanded="false">+</button>
+
+      <button id="logoutButton" class="logout-button" type="button">
+        Log out
+      </button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(error => console.error("Service Worker:", error));
+      });
+    }
+  </script>
 </body>
 </html>
