@@ -4,16 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f2efff">
-  <title>Free Days</title>
+  <title>Freie Tage</title>
   <link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
 
-  <section id="authSection" class="auth-section">
+  <section id="authScreen" class="auth-screen">
     <div class="auth-card">
-      <h1>Free Days</h1>
-      <p class="subtitle">Deine freien Tage an einem Ort.</p>
+      <h1>Freie Tage</h1>
+      <p id="authSubtitle">Melde dich bei deinem Account an.</p>
 
       <form id="authForm">
         <input
@@ -37,33 +36,26 @@
       </form>
 
       <button id="toggleAuth" class="text-button" type="button">
-        Noch kein Account? Registrieren
+        Noch keinen Account? Registrieren
       </button>
 
       <p id="authStatus" role="status" aria-live="polite"></p>
     </div>
   </section>
 
-  <div id="appSection" hidden>
-
+  <div id="app" hidden>
     <header class="app-header">
-      <h1>Free Days</h1>
+      <h1>Meine freien Tage</h1>
       <button id="logoutButton" type="button">Abmelden</button>
     </header>
 
     <main>
       <section id="dateList" aria-label="Meine freien Tage"></section>
-
-      <section
-        id="availableDates"
-        aria-label="Weitere freie Tage"
-        hidden
-      ></section>
+      <section id="availableDates" aria-label="Weitere freie Tage" hidden></section>
     </main>
 
     <div class="bottom-area">
       <section id="dateMenu" class="date-menu" hidden>
-
         <div class="calendar-sync">
           <input
             id="calendarUrl"
@@ -86,13 +78,7 @@
           <select id="year" aria-label="Jahr"></select>
         </div>
 
-        <button
-          id="confirmDate"
-          class="confirm"
-          type="button"
-          aria-label="Datum bestätigen"
-        >✓</button>
-
+        <button id="confirmDate" class="confirm" type="button">✓</button>
       </section>
 
       <button
@@ -103,11 +89,9 @@
         aria-expanded="false"
       >+</button>
     </div>
-
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./script.js" defer></script>
-
+  <script src="./script.js"></script>
 </body>
 </html>

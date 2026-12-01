@@ -1,23 +1,17 @@
-// SUPABASE VERBINDUNG
-
+// SUPABASE
 const SUPABASE_URL = "https://gssoqxpjqlnleesmirpn.supabase.co";
 const SUPABASE_KEY = "sb_publishable_8UKm0Qcpi84RoPF2mGOqog_u_R5iRLp";
 
-const supabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ELEMENTE
-
-const authSection = document.getElementById("authSection");
-const appSection = document.getElementById("appSection");
+const authScreen = document.getElementById("authScreen");
 const authForm = document.getElementById("authForm");
-const emailInput = document.getElementById("email");
-const passwordInput = document.getElementById("password");
 const authSubmit = document.getElementById("authSubmit");
 const toggleAuth = document.getElementById("toggleAuth");
+const authSubtitle = document.getElementById("authSubtitle");
 const authStatus = document.getElementById("authStatus");
+const app = document.getElementById("app");
 const logoutButton = document.getElementById("logoutButton");
 
 const dateList = document.getElementById("dateList");
@@ -33,71 +27,68 @@ const calendarUrl = document.getElementById("calendarUrl");
 const calendarStatus = document.getElementById("calendarStatus");
 const connectCalendar = document.getElementById("connectCalendar");
 
-let dates = [];
 let currentUser = null;
-let isRegistering = false;
+let dates = [];
+let registerMode = false;
 
-// ANMELDUNG UND REGISTRIERUNG
+// ANMELDUNG / REGISTRIERUNG
 
 toggleAuth.addEventListener("click", () => {
-  isRegistering = !isRegistering;
+  registerMode = !registerMode;
 
-  authSubmit.textContent = isRegistering
+  authStatus.textContent = "";
+  authSubtitle.textContent = registerMode
+    ? "Erstelle deinen persönlichen Account."
+    : "Melde dich bei deinem Account an.";
+
+  authSubmit.textContent = registerMode
     ? "Account erstellen"
     : "Anmelden";
 
-  toggleAuth.textContent = isRegistering
-    ? "Schon einen Account? Anmelden"
-    : "Noch kein Account? Registrieren";
-
-  passwordInput.autocomplete = isRegistering
-    ? "new-password"
-    : "current-password";
-
-  authStatus.textContent = "";
+  toggleAuth.textContent = registerMode
+    ? "Du hast schon einen Account? Anmelden"
+    : "Noch keinen Account? Registrieren";
 });
 
 authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const email = emailInput.value.trim();
-  const password = passwordInput.value;
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
   authSubmit.disabled = true;
-  authStatus.textContent = "Bitte warten ...";
+  authStatus.textContent = registerMode
+    ? "Account wird erstellt ..."
+    : "Anmeldung läuft ...";
 
   try {
-    if (isRegistering) {
-      const { error } = await supabase.auth.signUp({
+    if (registerMode) {
+      const { data, error } = await db.auth.signUp({
         email,
         password,
         options: {
-          emailRedirectTo:
-            "https://linna-dotcom.github.io/Freie-Tage/"
+          emailRedirectTo: "https://linna-dotcom.github.io/Freie-Tage/"
         }
       });
 
       if (error) throw error;
 
-      authStatus.textContent =
-        "Registrierung gestartet! Bitte bestätige deine E-Mail-Adresse.";
-
+      if (data.session) {
+        authStatus.textContent = "Account erstellt. Du bist angemeldet.";
+      } else {
+        authStatus.textContent =
+          "Bitte bestätige deine E-Mail-Adresse über den Link in deinem Postfach.";
+      }
     } else {
-      const { error } =
-        await supabase.auth.signInWithPassword({
-          email,
-          password
-        });
+      const { error } = await db.auth.signInWithPassword({
+        email,
+        password
+      });
 
       if (error) throw error;
-
-      authStatus.textContent = "Anmeldung erfolgreich.";
     }
-
   } catch (error) {
-    authStatus.textContent =
-      "Fehler: " + error.message;
-
+    authStatus.textContent = error.message;
   } finally {
     authSubmit.disabled = false;
   }
@@ -106,41 +97,33 @@ authForm.addEventListener("submit", async (event) => {
 // ABMELDEN
 
 logoutButton.addEventListener("click", async () => {
-  const { error } = await supabase.auth.signOut();
+  const { error } = await db.auth.signOut();
 
   if (error) {
-    alert("Abmelden fehlgeschlagen: " + error.message);
+    alert(error.message);
   }
 });
 
-// BENUTZERSTATUS
+// ANMELDESTATUS ÜBERPRÜFEN
 
-function updateScreen() {
-  const loggedIn = Boolean(currentUser);
+db.auth.onAuthStateChange(async (event, session) => {
+  currentUser = session?.user || null;
 
-  authSection.hidden = loggedIn;
-  appSection.hidden = !loggedIn;
-
-  if (!loggedIn) {
+  if (currentUser) {
+    authScreen.hidden = true;
+    app.hidden = false;
+    await loadDates();
+  } else {
+    authScreen.hidden = false;
+    app.hidden = true;
     dates = [];
     dateList.replaceChildren();
     availableDates.replaceChildren();
     availableDates.hidden = true;
-    dateMenu.hidden = true;
-  }
-}
-
-supabase.auth.onAuthStateChange((event, session) => {
-  currentUser = session?.user || null;
-
-  updateScreen();
-
-  if (currentUser) {
-    loadDates();
   }
 });
 
-// DATUM FORMATIEREN
+// DATUMSFUNKTIONEN
 
 function dateKey(d) {
   return [
@@ -218,33 +201,28 @@ plusButton.addEventListener("click", () => {
 async function loadDates() {
   if (!currentUser) return;
 
-  calendarStatus.textContent = "Lade deine freien Tage ...";
-
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from("Free Days")
     .select("date")
+    .eq("user_id", currentUser.id)
     .order("date", { ascending: true });
 
   if (error) {
-    calendarStatus.textContent =
-      "Fehler beim Laden: " + error.message;
+    alert("Fehler beim Laden: " + error.message);
     return;
   }
 
-  dates = (data || [])
-    .map(item => item.date)
+  dates = data
+    .map(row => row.date)
     .filter(value => value > todayKey());
 
   renderDates();
-  calendarStatus.textContent = "";
 }
 
 // DATUM HINZUFÜGEN
 
 document.getElementById("confirmDate")
   .addEventListener("click", async () => {
-
-    if (!currentUser) return;
 
     const selectedDay = Number(day.value);
     const selectedMonth = Number(month.value);
@@ -270,12 +248,11 @@ document.getElementById("confirmDate")
     const value = dateKey(d);
 
     if (dates.includes(value)) {
-      calendarStatus.textContent =
-        "Dieses Datum ist bereits gespeichert.";
+      calendarStatus.textContent = "Dieses Datum gibt es bereits.";
       return;
     }
 
-    const { error } = await supabase
+    const { error } = await db
       .from("Free Days")
       .insert({
         date: value,
@@ -288,13 +265,32 @@ document.getElementById("confirmDate")
       return;
     }
 
-    await loadDates();
+    dates.push(value);
+    renderDates();
 
     dateMenu.hidden = true;
     plusButton.setAttribute("aria-expanded", "false");
   });
 
-// TERMINE ANZEIGEN
+// DATUM LÖSCHEN
+
+async function deleteDate(value) {
+  const { error } = await db
+    .from("Free Days")
+    .delete()
+    .eq("date", value)
+    .eq("user_id", currentUser.id);
+
+  if (error) {
+    alert("Fehler beim Löschen: " + error.message);
+    return;
+  }
+
+  dates = dates.filter(x => x !== value);
+  renderDates();
+}
+
+// DATEN ANZEIGEN
 
 function renderDates() {
   dates = [...new Set(dates)]
@@ -313,26 +309,10 @@ function renderDates() {
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.className = "check";
-    checkbox.setAttribute("aria-label", "Termin entfernen");
+    checkbox.setAttribute("aria-label", "Termin abhaken");
 
-    checkbox.addEventListener("change", async () => {
-      checkbox.disabled = true;
-
-      const { error } = await supabase
-        .from("Free Days")
-        .delete()
-        .eq("date", value);
-
-      if (error) {
-        checkbox.checked = false;
-        checkbox.disabled = false;
-
-        calendarStatus.textContent =
-          "Fehler beim Löschen: " + error.message;
-        return;
-      }
-
-      await loadDates();
+    checkbox.addEventListener("change", () => {
+      deleteDate(value);
     });
 
     const text = document.createElement("div");
@@ -344,7 +324,7 @@ function renderDates() {
   });
 }
 
-// KALENDER-LINK NORMALISIEREN
+// KALENDER-LINK
 
 function normalizeCalendarUrl(url) {
   return url
@@ -353,11 +333,8 @@ function normalizeCalendarUrl(url) {
     .replace(/^webcals:\/\//i, "https://");
 }
 
-// ICS-DATUM AUSLESEN
-
 function parseICSDate(line) {
   const value = line.substring(line.indexOf(":") + 1).trim();
-
   const match = value.match(/^(\d{4})(\d{2})(\d{2})/);
 
   if (!match) return null;
@@ -369,12 +346,9 @@ function parseICSDate(line) {
   );
 }
 
-// ICS-KALENDER AUSLESEN
-
 function parseICS(ics) {
   const unfolded = ics.replace(/\r?\n[ \t]/g, "");
   const lines = unfolded.split(/\r?\n/);
-
   const busyDates = new Set();
 
   let eventStart = null;
@@ -425,7 +399,7 @@ function parseICS(ics) {
   return busyDates;
 }
 
-// FREIE TAGE AUS KALENDER ANZEIGEN
+// FREIE TAGE ANZEIGEN
 
 function showAvailableDates(busyDates) {
   availableDates.replaceChildren();
@@ -457,8 +431,7 @@ function showAvailableDates(busyDates) {
     }
   }
 
-  calendarStatus.textContent =
-    count + " freie Tage gefunden.";
+  calendarStatus.textContent = count + " freie Tage gefunden.";
 }
 
 // KALENDER SYNCHRONISIEREN
@@ -506,7 +479,6 @@ connectCalendar.addEventListener("click", async () => {
     }
 
     const busyDates = parseICS(ics);
-
     showAvailableDates(busyDates);
 
   } catch (error) {
