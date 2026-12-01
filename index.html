@@ -1,68 +1,112 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f2efff">
-  <title>Freie Tage</title>
+  <title>Free Days</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
-  <main>
-    <section id="dateList" aria-label="Meine freien Tage"></section>
+  <section id="authSection" class="auth-section">
+    <div class="auth-card">
+      <h1>Free Days</h1>
+      <p class="subtitle">Deine freien Tage an einem Ort.</p>
 
-    <section id="availableDates" aria-label="Weitere freie Tage" hidden>
-    </section>
-  </main>
-
-  <div class="bottom-area">
-
-    <section id="dateMenu" class="date-menu" hidden>
-
-      <div class="calendar-sync">
+      <form id="authForm">
         <input
-          id="calendarUrl"
-          type="url"
-          placeholder="Kalender-Link einfügen"
-          aria-label="Kalender-Link"
-          autocomplete="off"
+          id="email"
+          type="email"
+          placeholder="E-Mail-Adresse"
+          autocomplete="email"
+          required
         >
 
-        <button id="connectCalendar" type="button">
-          Kalender synchronisieren
-        </button>
+        <input
+          id="password"
+          type="password"
+          placeholder="Passwort"
+          autocomplete="current-password"
+          minlength="6"
+          required
+        >
 
-        <div id="calendarStatus" role="status" aria-live="polite"></div>
-      </div>
+        <button id="authSubmit" type="submit">Anmelden</button>
+      </form>
 
-      <div class="wheels">
-        <select id="day" aria-label="Tag"></select>
-        <select id="month" aria-label="Monat"></select>
-        <select id="year" aria-label="Jahr"></select>
-      </div>
+      <button id="toggleAuth" class="text-button" type="button">
+        Noch kein Account? Registrieren
+      </button>
+
+      <p id="authStatus" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <div id="appSection" hidden>
+
+    <header class="app-header">
+      <h1>Free Days</h1>
+      <button id="logoutButton" type="button">Abmelden</button>
+    </header>
+
+    <main>
+      <section id="dateList" aria-label="Meine freien Tage"></section>
+
+      <section
+        id="availableDates"
+        aria-label="Weitere freie Tage"
+        hidden
+      ></section>
+    </main>
+
+    <div class="bottom-area">
+      <section id="dateMenu" class="date-menu" hidden>
+
+        <div class="calendar-sync">
+          <input
+            id="calendarUrl"
+            type="url"
+            placeholder="Kalender-Link einfügen"
+            aria-label="Kalender-Link"
+            autocomplete="off"
+          >
+
+          <button id="connectCalendar" type="button">
+            Kalender synchronisieren
+          </button>
+
+          <div id="calendarStatus" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="wheels">
+          <select id="day" aria-label="Tag"></select>
+          <select id="month" aria-label="Monat"></select>
+          <select id="year" aria-label="Jahr"></select>
+        </div>
+
+        <button
+          id="confirmDate"
+          class="confirm"
+          type="button"
+          aria-label="Datum bestätigen"
+        >✓</button>
+
+      </section>
 
       <button
-        id="confirmDate"
-        class="confirm"
+        id="plusButton"
+        class="plus"
         type="button"
-        aria-label="Datum bestätigen"
-      >✓</button>
-
-    </section>
-
-    <button
-      id="plusButton"
-      class="plus"
-      type="button"
-      aria-label="Datum hinzufügen"
-      aria-expanded="false"
-    >+</button>
+        aria-label="Datum hinzufügen"
+        aria-expanded="false"
+      >+</button>
+    </div>
 
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./script.js" defer></script>
 
 </body>

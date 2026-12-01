@@ -1,3 +1,24 @@
+// SUPABASE VERBINDUNG
+
+const SUPABASE_URL = "https://gssoqxpjqlnleesmirpn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_8UKm0Qcpi84RoPF2mGOqog_u_R5iRLp";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// ELEMENTE
+
+const authSection = document.getElementById("authSection");
+const appSection = document.getElementById("appSection");
+const authForm = document.getElementById("authForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const authSubmit = document.getElementById("authSubmit");
+const toggleAuth = document.getElementById("toggleAuth");
+const authStatus = document.getElementById("authStatus");
+const logoutButton = document.getElementById("logoutButton");
 
 const dateList = document.getElementById("dateList");
 const availableDates = document.getElementById("availableDates");
@@ -13,15 +34,113 @@ const calendarStatus = document.getElementById("calendarStatus");
 const connectCalendar = document.getElementById("connectCalendar");
 
 let dates = [];
+let currentUser = null;
+let isRegistering = false;
 
-try {
-  const saved = JSON.parse(localStorage.getItem("freeDates") || "[]");
-  dates = Array.isArray(saved) ? saved : [];
-} catch {
-  dates = [];
+// ANMELDUNG UND REGISTRIERUNG
+
+toggleAuth.addEventListener("click", () => {
+  isRegistering = !isRegistering;
+
+  authSubmit.textContent = isRegistering
+    ? "Account erstellen"
+    : "Anmelden";
+
+  toggleAuth.textContent = isRegistering
+    ? "Schon einen Account? Anmelden"
+    : "Noch kein Account? Registrieren";
+
+  passwordInput.autocomplete = isRegistering
+    ? "new-password"
+    : "current-password";
+
+  authStatus.textContent = "";
+});
+
+authForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  authSubmit.disabled = true;
+  authStatus.textContent = "Bitte warten ...";
+
+  try {
+    if (isRegistering) {
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo:
+            "https://linna-dotcom.github.io/Freie-Tage/"
+        }
+      });
+
+      if (error) throw error;
+
+      authStatus.textContent =
+        "Registrierung gestartet! Bitte bestätige deine E-Mail-Adresse.";
+
+    } else {
+      const { error } =
+        await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      if (error) throw error;
+
+      authStatus.textContent = "Anmeldung erfolgreich.";
+    }
+
+  } catch (error) {
+    authStatus.textContent =
+      "Fehler: " + error.message;
+
+  } finally {
+    authSubmit.disabled = false;
+  }
+});
+
+// ABMELDEN
+
+logoutButton.addEventListener("click", async () => {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    alert("Abmelden fehlgeschlagen: " + error.message);
+  }
+});
+
+// BENUTZERSTATUS
+
+function updateScreen() {
+  const loggedIn = Boolean(currentUser);
+
+  authSection.hidden = loggedIn;
+  appSection.hidden = !loggedIn;
+
+  if (!loggedIn) {
+    dates = [];
+    dateList.replaceChildren();
+    availableDates.replaceChildren();
+    availableDates.hidden = true;
+    dateMenu.hidden = true;
+  }
 }
 
-// Datum formatieren
+supabase.auth.onAuthStateChange((event, session) => {
+  currentUser = session?.user || null;
+
+  updateScreen();
+
+  if (currentUser) {
+    loadDates();
+  }
+});
+
+// DATUM FORMATIEREN
 
 function dateKey(d) {
   return [
@@ -46,7 +165,7 @@ function formatDate(value) {
   });
 }
 
-// Datumsregler erstellen
+// DATUMSREGLER
 
 for (let i = 1; i <= 31; i++) {
   day.add(new Option(String(i).padStart(2, "0"), i));
@@ -68,8 +187,6 @@ for (let i = currentYear; i <= currentYear + 10; i++) {
   year.add(new Option(i, i));
 }
 
-// Morgen vorauswählen
-
 function setTomorrow() {
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
@@ -81,7 +198,7 @@ function setTomorrow() {
 
 setTomorrow();
 
-// Plus-Menü öffnen und schließen
+// PLUS-MENÜ
 
 plusButton.addEventListener("click", () => {
   dateMenu.hidden = !dateMenu.hidden;
@@ -96,10 +213,38 @@ plusButton.addEventListener("click", () => {
   }
 });
 
-// Datum hinzufügen
+// DATEN AUS SUPABASE LADEN
+
+async function loadDates() {
+  if (!currentUser) return;
+
+  calendarStatus.textContent = "Lade deine freien Tage ...";
+
+  const { data, error } = await supabase
+    .from("Free Days")
+    .select("date")
+    .order("date", { ascending: true });
+
+  if (error) {
+    calendarStatus.textContent =
+      "Fehler beim Laden: " + error.message;
+    return;
+  }
+
+  dates = (data || [])
+    .map(item => item.date)
+    .filter(value => value > todayKey());
+
+  renderDates();
+  calendarStatus.textContent = "";
+}
+
+// DATUM HINZUFÜGEN
 
 document.getElementById("confirmDate")
-  .addEventListener("click", () => {
+  .addEventListener("click", async () => {
+
+    if (!currentUser) return;
 
     const selectedDay = Number(day.value);
     const selectedMonth = Number(month.value);
@@ -124,24 +269,32 @@ document.getElementById("confirmDate")
 
     const value = dateKey(d);
 
-    if (!dates.includes(value)) {
-      dates.push(value);
+    if (dates.includes(value)) {
+      calendarStatus.textContent =
+        "Dieses Datum ist bereits gespeichert.";
+      return;
     }
 
-    saveDates();
-    renderDates();
+    const { error } = await supabase
+      .from("Free Days")
+      .insert({
+        date: value,
+        user_id: currentUser.id
+      });
+
+    if (error) {
+      calendarStatus.textContent =
+        "Fehler beim Speichern: " + error.message;
+      return;
+    }
+
+    await loadDates();
 
     dateMenu.hidden = true;
     plusButton.setAttribute("aria-expanded", "false");
   });
 
-// Daten speichern
-
-function saveDates() {
-  localStorage.setItem("freeDates", JSON.stringify(dates));
-}
-
-// Termine anzeigen
+// TERMINE ANZEIGEN
 
 function renderDates() {
   dates = [...new Set(dates)]
@@ -151,7 +304,6 @@ function renderDates() {
     )
     .sort();
 
-  saveDates();
   dateList.replaceChildren();
 
   dates.forEach(value => {
@@ -161,12 +313,26 @@ function renderDates() {
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.className = "check";
-    checkbox.setAttribute("aria-label", "Termin abhaken");
+    checkbox.setAttribute("aria-label", "Termin entfernen");
 
-    checkbox.addEventListener("change", () => {
-      dates = dates.filter(x => x !== value);
-      saveDates();
-      renderDates();
+    checkbox.addEventListener("change", async () => {
+      checkbox.disabled = true;
+
+      const { error } = await supabase
+        .from("Free Days")
+        .delete()
+        .eq("date", value);
+
+      if (error) {
+        checkbox.checked = false;
+        checkbox.disabled = false;
+
+        calendarStatus.textContent =
+          "Fehler beim Löschen: " + error.message;
+        return;
+      }
+
+      await loadDates();
     });
 
     const text = document.createElement("div");
@@ -178,7 +344,7 @@ function renderDates() {
   });
 }
 
-// Apple-Webcal-Link in HTTPS umwandeln
+// KALENDER-LINK NORMALISIEREN
 
 function normalizeCalendarUrl(url) {
   return url
@@ -187,7 +353,7 @@ function normalizeCalendarUrl(url) {
     .replace(/^webcals:\/\//i, "https://");
 }
 
-// ICS-Datum auslesen
+// ICS-DATUM AUSLESEN
 
 function parseICSDate(line) {
   const value = line.substring(line.indexOf(":") + 1).trim();
@@ -203,7 +369,7 @@ function parseICSDate(line) {
   );
 }
 
-// ICS-Kalender auslesen
+// ICS-KALENDER AUSLESEN
 
 function parseICS(ics) {
   const unfolded = ics.replace(/\r?\n[ \t]/g, "");
@@ -225,7 +391,6 @@ function parseICS(ics) {
       d <= end && d.getTime() < start.getTime() + 366 * 86400000;
       d.setDate(d.getDate() + 1)
     ) {
-      // Bei ganztägigen Terminen ist DTEND exklusiv.
       if (
         eventEnd &&
         eventEnd.getTime() > start.getTime() &&
@@ -260,7 +425,7 @@ function parseICS(ics) {
   return busyDates;
 }
 
-// Freie Tage anzeigen
+// FREIE TAGE AUS KALENDER ANZEIGEN
 
 function showAvailableDates(busyDates) {
   availableDates.replaceChildren();
@@ -296,7 +461,7 @@ function showAvailableDates(busyDates) {
     count + " freie Tage gefunden.";
 }
 
-// Kalender synchronisieren
+// KALENDER SYNCHRONISIEREN
 
 connectCalendar.addEventListener("click", async () => {
   const originalUrl = calendarUrl.value.trim();
@@ -355,7 +520,3 @@ connectCalendar.addEventListener("click", async () => {
     connectCalendar.disabled = false;
   }
 });
-
-// Beim Start
-
-renderDates();
