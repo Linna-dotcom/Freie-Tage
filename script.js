@@ -7,6 +7,7 @@ const $ = id => document.getElementById(id);
 let user = null;
 let dates = [];
 let registerMode = false;
+
 let language = localStorage.getItem("freeDaysLanguage") || "en";
 
 const translations = {
@@ -21,75 +22,61 @@ const translations = {
     register: "Create account",
     switchRegister: "Don't have an account? Sign up",
     switchLogin: "Already have an account? Sign in",
-    logout: "Log out",
+    logout: "Sign out",
     add: "Add a date",
-    calendar: "Sync calendar",
+    calendar: "Sync Calendar",
     calendarPlaceholder: "Paste calendar link",
-    calendarHeading: "Available days",
+    calendarHeading: "Available Days",
     dateHeading: "Add a date",
-    empty: "You haven't added any free days yet.",
     invalidDate: "Please choose a valid future date.",
     duplicate: "This date already exists.",
     saved: "Date saved.",
-    loading: "Loading calendar…",
-    calendarError: "Calendar could not be loaded. Apple may block browser access (CORS).",
+    loading: "Loading calendar ...",
+    calendarError: "Calendar could not be loaded. Apple may be blocking browser access (CORS).",
     invalidLink: "Please check your calendar link.",
     noLink: "Please paste a calendar link first.",
     found: "available days found.",
     signupSuccess: "Account created. Please confirm your email using the link in your inbox.",
-    loginLoading: "Signing in…",
-    signupLoading: "Creating account…",
+    loginLoading: "Signing in ...",
+    signupLoading: "Creating account ...",
     dateError: "Error saving date: ",
     loadError: "Error loading dates: ",
     deleteError: "Error deleting date: ",
-    day: "Day",
-    month: "Month",
-    year: "Year",
-    months: [
-      "January", "February", "March", "April", "May", "June",
-      "July", "August", "September", "October", "November", "December"
-    ]
+    months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
   },
 
   de: {
     language: "Sprache",
     options: ["Englisch", "Deutsch", "Französisch"],
-    subtitleLogin: "Melde dich bei deinem Konto an.",
-    subtitleRegister: "Erstelle dein persönliches Konto.",
+    subtitleLogin: "Melde dich bei deinem Account an.",
+    subtitleRegister: "Erstelle deinen persönlichen Account.",
     email: "E-Mail-Adresse",
     password: "Passwort",
     login: "Anmelden",
-    register: "Konto erstellen",
-    switchRegister: "Noch kein Konto? Registrieren",
-    switchLogin: "Du hast schon ein Konto? Anmelden",
-    logout: "Ausloggen",
+    register: "Account erstellen",
+    switchRegister: "Noch keinen Account? Registrieren",
+    switchLogin: "Du hast schon einen Account? Anmelden",
+    logout: "Abmelden",
     add: "Datum hinzufügen",
     calendar: "Kalender synchronisieren",
-    calendarPlaceholder: "Kalenderlink einfügen",
-    calendarHeading: "Freie Tage",
+    calendarPlaceholder: "Kalender-Link einfügen",
+    calendarHeading: "Freie Tage im Kalender",
     dateHeading: "Datum hinzufügen",
-    empty: "Du hast noch keine freien Tage hinzugefügt.",
-    invalidDate: "Bitte wähle ein gültiges Datum in der Zukunft.",
+    invalidDate: "Bitte wähle ein gültiges zukünftiges Datum.",
     duplicate: "Dieses Datum gibt es bereits.",
     saved: "Datum gespeichert.",
-    loading: "Kalender wird geladen…",
-    calendarError: "Kalender konnte nicht geladen werden. Apple blockiert möglicherweise den Browserzugriff (CORS).",
-    invalidLink: "Bitte überprüfe deinen Kalenderlink.",
-    noLink: "Bitte füge zuerst einen Kalenderlink ein.",
+    loading: "Kalender wird geladen ...",
+    calendarError: "Kalender konnte nicht geladen werden. Möglicherweise blockiert Apple den Browserzugriff (CORS).",
+    invalidLink: "Bitte überprüfe deinen Kalender-Link.",
+    noLink: "Bitte füge zuerst einen Kalender-Link ein.",
     found: "freie Tage gefunden.",
-    signupSuccess: "Konto erstellt. Bitte bestätige deine E-Mail-Adresse über den Link in deinem Postfach.",
-    loginLoading: "Anmeldung läuft…",
-    signupLoading: "Konto wird erstellt…",
-    dateError: "Fehler beim Speichern des Datums: ",
-    loadError: "Fehler beim Laden der Daten: ",
-    deleteError: "Fehler beim Löschen des Datums: ",
-    day: "Tag",
-    month: "Monat",
-    year: "Jahr",
-    months: [
-      "Januar", "Februar", "März", "April", "Mai", "Juni",
-      "Juli", "August", "September", "Oktober", "November", "Dezember"
-    ]
+    signupSuccess: "Account erstellt. Bitte bestätige deine E-Mail-Adresse über den Link in deinem Postfach.",
+    loginLoading: "Anmeldung läuft ...",
+    signupLoading: "Account wird erstellt ...",
+    dateError: "Fehler beim Speichern: ",
+    loadError: "Fehler beim Laden: ",
+    deleteError: "Fehler beim Löschen: ",
+    months: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
   },
 
   fr: {
@@ -102,56 +89,64 @@ const translations = {
     login: "Se connecter",
     register: "Créer un compte",
     switchRegister: "Pas encore de compte ? S'inscrire",
-    switchLogin: "Tu as déjà un compte ? Se connecter",
-    logout: "Se déconnecter",
+    switchLogin: "Déjà un compte ? Se connecter",
+    logout: "Déconnexion",
     add: "Ajouter une date",
     calendar: "Synchroniser le calendrier",
-    calendarPlaceholder: "Coller le lien du calendrier",
-    calendarHeading: "Jours disponibles",
+    calendarPlaceholder: "Insérer le lien du calendrier",
+    calendarHeading: "Jours libres dans le calendrier",
     dateHeading: "Ajouter une date",
-    empty: "Tu n'as pas encore ajouté de jours libres.",
     invalidDate: "Choisis une date future valide.",
     duplicate: "Cette date existe déjà.",
     saved: "Date enregistrée.",
-    loading: "Chargement du calendrier…",
+    loading: "Chargement du calendrier ...",
     calendarError: "Impossible de charger le calendrier. Apple bloque peut-être l'accès du navigateur (CORS).",
     invalidLink: "Vérifie le lien de ton calendrier.",
-    noLink: "Colle d'abord un lien de calendrier.",
-    found: "jours disponibles trouvés.",
+    noLink: "Insère d'abord un lien de calendrier.",
+    found: "jours libres trouvés.",
     signupSuccess: "Compte créé. Confirme ton adresse e-mail avec le lien reçu.",
-    loginLoading: "Connexion…",
-    signupLoading: "Création du compte…",
+    loginLoading: "Connexion ...",
+    signupLoading: "Création du compte ...",
     dateError: "Erreur lors de l'enregistrement : ",
     loadError: "Erreur lors du chargement : ",
     deleteError: "Erreur lors de la suppression : ",
-    day: "Jour",
-    month: "Mois",
-    year: "Année",
-    months: [
-      "janvier", "février", "mars", "avril", "mai", "juin",
-      "juillet", "août", "septembre", "octobre", "novembre", "décembre"
-    ]
+    months: ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"]
   }
 };
 
+if (!translations[language]) {
+  language = "en";
+}
+
 const t = key => translations[language][key];
+
+
+/* LANGUAGE */
 
 function updateLanguageOptions() {
   const select = $("languageSelect");
   const names = translations[language].options;
 
-  names.forEach((name, index) => {
-    select.options[index].textContent = name;
+  ["en", "de", "fr"].forEach((code, index) => {
+    select.options[index].textContent = names[index];
+    select.options[index].value = code;
   });
 
   select.value = language;
   $("languageLabel").textContent = t("language");
 }
 
+$("languageSelect").addEventListener("change", event => {
+  language = event.target.value;
+  localStorage.setItem("freeDaysLanguage", language);
+  applyLanguage();
+});
+
 function applyLanguage() {
   const d = translations[language];
 
   document.documentElement.lang = language;
+
   updateLanguageOptions();
 
   $("authSubtitle").textContent =
@@ -167,14 +162,11 @@ function applyLanguage() {
     registerMode ? d.switchLogin : d.switchRegister;
 
   $("logoutButton").textContent = d.logout;
-  $("availableHeading").textContent = d.calendarHeading;
   $("dateHeading").textContent = d.dateHeading;
+  $("availableHeading").textContent = d.calendarHeading;
   $("calendarUrl").placeholder = d.calendarPlaceholder;
   $("connectCalendar").textContent = d.calendar;
 
-  $("day").setAttribute("aria-label", d.day);
-  $("month").setAttribute("aria-label", d.month);
-  $("year").setAttribute("aria-label", d.year);
   $("plusButton").setAttribute("aria-label", d.add);
   $("confirmDate").setAttribute("aria-label", d.add);
 
@@ -182,17 +174,14 @@ function applyLanguage() {
   renderDates();
 }
 
-$("languageSelect").addEventListener("change", event => {
-  language = event.target.value;
-  localStorage.setItem("freeDaysLanguage", language);
-  applyLanguage();
-});
-
 $("toggleAuth").addEventListener("click", () => {
   registerMode = !registerMode;
   $("authStatus").textContent = "";
   applyLanguage();
 });
+
+
+/* AUTHENTICATION */
 
 $("authForm").addEventListener("submit", async event => {
   event.preventDefault();
@@ -201,6 +190,7 @@ $("authForm").addEventListener("submit", async event => {
   const password = $("password").value;
 
   $("authSubmit").disabled = true;
+
   $("authStatus").textContent =
     registerMode ? t("signupLoading") : t("loginLoading");
 
@@ -217,7 +207,6 @@ $("authForm").addEventListener("submit", async event => {
       if (error) throw error;
 
       $("authStatus").textContent = t("signupSuccess");
-      $("authForm").reset();
 
     } else {
       const { error } = await db.auth.signInWithPassword({
@@ -237,63 +226,54 @@ $("authForm").addEventListener("submit", async event => {
 });
 
 function translateAuthError(message) {
+  const text = message.toLowerCase();
+
   if (language === "de") {
-    if (/invalid login credentials/i.test(message))
+    if (text.includes("invalid login credentials")) {
       return "E-Mail-Adresse oder Passwort ist falsch.";
-
-    if (/email not confirmed/i.test(message))
+    }
+    if (text.includes("email not confirmed")) {
       return "Bitte bestätige zuerst deine E-Mail-Adresse.";
-
-    if (/user already registered/i.test(message))
-      return "Für diese E-Mail-Adresse gibt es bereits ein Konto.";
-
-    if (/password should be at least/i.test(message))
+    }
+    if (text.includes("user already registered")) {
+      return "Für diese E-Mail-Adresse gibt es bereits einen Account.";
+    }
+    if (text.includes("password")) {
       return "Das Passwort muss mindestens 6 Zeichen lang sein.";
+    }
   }
 
   if (language === "fr") {
-    if (/invalid login credentials/i.test(message))
+    if (text.includes("invalid login credentials")) {
       return "Adresse e-mail ou mot de passe incorrect.";
-
-    if (/email not confirmed/i.test(message))
+    }
+    if (text.includes("email not confirmed")) {
       return "Confirme d'abord ton adresse e-mail.";
-
-    if (/user already registered/i.test(message))
-      return "Un compte existe déjà pour cette adresse e-mail.";
-
-    if (/password should be at least/i.test(message))
+    }
+    if (text.includes("user already registered")) {
+      return "Un compte existe déjà avec cette adresse e-mail.";
+    }
+    if (text.includes("password")) {
       return "Le mot de passe doit contenir au moins 6 caractères.";
+    }
   }
 
   return message;
 }
 
-$("logoutButton").addEventListener("click", async () => {
-  $("logoutButton").disabled = true;
 
+/* LOGOUT */
+
+$("logoutButton").addEventListener("click", async () => {
   const { error } = await db.auth.signOut({ scope: "local" });
 
-  $("logoutButton").disabled = false;
-
   if (error) {
-    $("authStatus").textContent = translateAuthError(error.message);
-    return;
+    alert(error.message);
   }
-
-  $("email").value = "";
-  $("password").value = "";
-  $("authForm").reset();
-
-  $("authStatus").textContent = "";
-  $("calendarStatus").textContent = "";
-  $("calendarUrl").value = "";
-
-  registerMode = false;
-  applyLanguage();
-
-  $("authScreen").hidden = false;
-  $("app").hidden = true;
 });
+
+
+/* USER SESSION */
 
 function setUser(nextUser) {
   user = nextUser;
@@ -302,8 +282,6 @@ function setUser(nextUser) {
   $("app").hidden = !user;
 
   if (user) {
-    $("email").value = "";
-    $("password").value = "";
     loadDates();
 
   } else {
@@ -311,11 +289,18 @@ function setUser(nextUser) {
 
     $("dateList").replaceChildren();
     $("availableDates").replaceChildren();
+
     $("availableSection").hidden = true;
     $("dateMenu").hidden = true;
 
+    $("plusButton").setAttribute("aria-expanded", "false");
+
     $("email").value = "";
     $("password").value = "";
+    $("authForm").reset();
+
+    $("authStatus").textContent = "";
+    $("calendarStatus").textContent = "";
     $("calendarUrl").value = "";
   }
 }
@@ -326,12 +311,15 @@ db.auth.onAuthStateChange((_event, session) => {
 
 db.auth.getSession().then(({ data, error }) => {
   if (error) {
-    $("authStatus").textContent = translateAuthError(error.message);
+    $("authStatus").textContent = error.message;
     return;
   }
 
   setUser(data.session?.user || null);
 });
+
+
+/* DATE FUNCTIONS */
 
 function dateKey(date) {
   return [
@@ -346,19 +334,24 @@ function todayKey() {
 }
 
 function formatDate(value) {
-  const locale = {
+  const date = new Date(value + "T12:00:00");
+
+  const locales = {
     en: "en-GB",
     de: "de-DE",
     fr: "fr-FR"
-  }[language];
+  };
 
-  return new Date(value + "T12:00:00").toLocaleDateString(locale, {
+  return date.toLocaleDateString(locales[language], {
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric"
   });
 }
+
+
+/* DATE SELECTORS */
 
 function fillDateSelectors() {
   const tomorrow = new Date();
@@ -372,8 +365,8 @@ function fillDateSelectors() {
     $("day").add(new Option(String(i).padStart(2, "0"), i));
   }
 
-  t("months").forEach((name, index) => {
-    $("month").add(new Option(name, index));
+  t("months").forEach((name, i) => {
+    $("month").add(new Option(name, i));
   });
 
   const currentYear = new Date().getFullYear();
@@ -387,6 +380,9 @@ function fillDateSelectors() {
   $("year").value = tomorrow.getFullYear();
 }
 
+
+/* LOAD DATES */
+
 async function loadDates() {
   if (!user) return;
 
@@ -397,7 +393,8 @@ async function loadDates() {
     .order("date", { ascending: true });
 
   if (error) {
-    $("calendarStatus").textContent = t("loadError") + error.message;
+    $("calendarStatus").textContent =
+      t("loadError") + error.message;
     return;
   }
 
@@ -408,6 +405,9 @@ async function loadDates() {
   renderDates();
 }
 
+
+/* RENDER DATES */
+
 function renderDates() {
   const list = $("dateList");
   list.replaceChildren();
@@ -417,10 +417,6 @@ function renderDates() {
     .sort();
 
   if (!dates.length) {
-    const empty = document.createElement("p");
-    empty.className = "status";
-    empty.textContent = t("empty");
-    list.append(empty);
     return;
   }
 
@@ -431,7 +427,8 @@ function renderDates() {
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.className = "check";
-    checkbox.setAttribute("aria-label", t("deleteError"));
+    checkbox.setAttribute("aria-label", t("add"));
+
     checkbox.addEventListener("change", () => deleteDate(value));
 
     const label = document.createElement("span");
@@ -442,6 +439,9 @@ function renderDates() {
     list.append(item);
   });
 }
+
+
+/* ADD DATE */
 
 $("confirmDate").addEventListener("click", async () => {
   if (!user) return;
@@ -476,7 +476,8 @@ $("confirmDate").addEventListener("click", async () => {
     });
 
   if (error) {
-    $("calendarStatus").textContent = t("dateError") + error.message;
+    $("calendarStatus").textContent =
+      t("dateError") + error.message;
     return;
   }
 
@@ -486,6 +487,9 @@ $("confirmDate").addEventListener("click", async () => {
   $("calendarStatus").textContent = t("saved");
   closeDateMenu();
 });
+
+
+/* DELETE DATE */
 
 async function deleteDate(value) {
   const { error } = await db
@@ -503,6 +507,9 @@ async function deleteDate(value) {
   renderDates();
 }
 
+
+/* PLUS MENU */
+
 function closeDateMenu() {
   $("dateMenu").hidden = true;
   $("plusButton").setAttribute("aria-expanded", "false");
@@ -514,8 +521,13 @@ $("plusButton").addEventListener("click", () => {
   $("dateMenu").hidden = !open;
   $("plusButton").setAttribute("aria-expanded", String(open));
 
-  if (open) fillDateSelectors();
+  if (open) {
+    fillDateSelectors();
+  }
 });
+
+
+/* CALENDAR */
 
 function normalizeCalendarUrl(value) {
   return value.trim()
@@ -581,6 +593,9 @@ function parseICS(ics) {
   return busy;
 }
 
+
+/* AVAILABLE CALENDAR DATES */
+
 function showAvailableDates(busy) {
   const container = $("availableDates");
   container.replaceChildren();
@@ -615,6 +630,9 @@ function showAvailableDates(busy) {
   $("availableSection").hidden = false;
 }
 
+
+/* SYNC CALENDAR */
+
 $("connectCalendar").addEventListener("click", async () => {
   const original = $("calendarUrl").value.trim();
 
@@ -641,7 +659,9 @@ $("connectCalendar").addEventListener("click", async () => {
   $("calendarStatus").textContent = t("loading");
 
   try {
-    const response = await fetch(url.href, { cache: "no-store" });
+    const response = await fetch(url.href, {
+      cache: "no-store"
+    });
 
     if (!response.ok) {
       throw new Error("HTTP " + response.status);
@@ -664,4 +684,8 @@ $("connectCalendar").addEventListener("click", async () => {
   }
 });
 
+
+/* INITIALIZE */
+
 applyLanguage();
+fillDateSelectors();
