@@ -14,12 +14,29 @@
       <h1>Free Days</h1>
       <p id="authSubtitle">Sign in to your account.</p>
 
-      <form id="authForm">
-        <input id="email" type="email" placeholder="Email address"
-          autocomplete="email" required>
-        <input id="password" type="password" placeholder="Password"
-          autocomplete="current-password" minlength="6" required>
-        <button id="authSubmit" class="primary" type="submit">Sign in</button>
+      <form id="authForm" autocomplete="off">
+        <input
+          id="email"
+          name="login-email"
+          type="email"
+          placeholder="Email address"
+          autocomplete="off"
+          autocapitalize="none"
+          required
+        >
+
+        <input
+          id="password"
+          name="login-password"
+          type="password"
+          placeholder="Password"
+          autocomplete="off"
+          required
+        >
+
+        <button id="authSubmit" class="primary" type="submit">
+          Sign in
+        </button>
       </form>
 
       <button id="toggleAuth" class="text-button" type="button">
@@ -45,18 +62,22 @@
     </main>
 
     <div class="bottom-area">
+
       <section id="dateMenu" class="date-menu" hidden>
 
         <div class="calendar-sync">
-          <input id="calendarUrl" type="url"
-            placeholder="Paste calendar link">
+          <input
+            id="calendarUrl"
+            type="url"
+            placeholder="Paste calendar link"
+          >
 
           <button id="connectCalendar" class="secondary" type="button">
             Sync Calendar
           </button>
 
           <p id="calendarStatus" class="status"
-            role="status" aria-live="polite"></p>
+             role="status" aria-live="polite"></p>
         </div>
 
         <p id="dateHeading" class="section-heading">Add a date</p>
@@ -67,22 +88,35 @@
           <select id="year" aria-label="Year"></select>
         </div>
 
-        <button id="confirmDate" class="confirm" type="button">✓</button>
+        <button
+          id="confirmDate"
+          class="confirm"
+          type="button"
+          aria-label="Add a date"
+        >✓</button>
 
         <section id="availableSection" hidden>
-          <p id="availableHeading" class="section-heading">Available Days</p>
+          <p id="availableHeading" class="section-heading">
+            Available Days
+          </p>
           <p id="availableCount"></p>
           <div id="availableDates"></div>
         </section>
 
       </section>
 
-      <button id="plusButton" class="plus" type="button"
-        aria-label="Add a date" aria-expanded="false">+</button>
+      <button
+        id="plusButton"
+        class="plus"
+        type="button"
+        aria-label="Add a date"
+        aria-expanded="false"
+      >+</button>
 
       <button id="logoutButton" class="logout-button" type="button">
-        Sign out
+        Log out
       </button>
+
     </div>
   </div>
 

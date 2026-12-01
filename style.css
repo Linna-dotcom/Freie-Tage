@@ -14,7 +14,9 @@ body {
   display: none !important;
 }
 
-button, input, select {
+button,
+input,
+select {
   font: inherit;
 }
 
@@ -153,6 +155,14 @@ main {
   display: flex;
   flex-direction: column;
   gap: 11px;
+}
+
+.empty-message {
+  width: 100%;
+  margin: 35px auto;
+  text-align: center;
+  color: #96899f;
+  font-size: 14px;
 }
 
 .date-item {
